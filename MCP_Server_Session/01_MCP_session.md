@@ -22,9 +22,9 @@ By the end, you should be able to:
 
 **Required software:** Python 3.11+, virtual environment or `uv`, terminal and editor. Optional: Node.js for MCP Inspector; OpenAI API key for agent demonstrations. The no-LLM protocol lab does **not** need an API key.
 
-## 2. What problem does MCP solve? (00:00–00:10)
+## 2. What problem does MCP solve?
 
-A traditional AI agent integration has two coupled pieces: (1) the model's provider-specific tool schema and (2) bespoke Python/JavaScript glue that authenticates to each enterprise API. An agent connecting to a CRM, ticketing system, Git provider, vector store and database often needs separate adapters, documentation, retry logic, access controls and lifecycle management.
+A traditional AI agent integration has two coupled pieces: (1) the model's provider specific tool schema and (2) bespoke Python/JavaScript glue that authenticates to each enterprise API. An agent connecting to a CRM, ticketing system, Git provider, vector store and database often needs separate adapters, documentation, retry logic, access controls and lifecycle management.
 
 **MCP standardises the interface between an AI application and external context/capabilities.** A server advertises named operations and context through a discoverable protocol. The host/client manages the connection, exposes relevant capabilities to the model and presents the results to the application. The protocol does **not** itself decide which tool to invoke, reason about an answer, approve an action or replace backend authorisation.
 
@@ -54,7 +54,7 @@ Agent B -- custom connector --> Service X                              +-------+
 
 ---
 
-## 3. MCP reference architecture (00:10–00:25)
+## 3. MCP reference architecture
 
 ### 3.1 Logical host–client–server architecture
 
@@ -132,7 +132,7 @@ In this session the data comes from **fictional, in-memory records** rather than
 5. Tool responses can be larger than the host's context window. Apply result size limits, summarisation and careful paging.
 ---
 
-## 4. MCP data model: tools, resources, prompts and client capabilities (00:25–00:40)
+## 4. MCP data model: tools, resources, prompts and client capabilities
 
 ### 4.1 Three server primitives
 
@@ -222,7 +222,7 @@ MCP also defines optional utilities such as argument completion, progress and ca
 
 ---
 
-## 5. Lifecycle, transport and the 2026 protocol changes (00:40–00:55)
+## 5. Lifecycle, transport and the 2026 protocol changes
 
 ### 5.1 Data layer versus transport layer
 

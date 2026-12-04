@@ -136,7 +136,7 @@ In this session the data comes from **fictional, in-memory records** rather than
 
 ### 4.1 Three server primitives
 
-| Primitive | Control model | Example | Discover/invoke methods | Key teaching point |
+| Primitive | Control model | Example | Discover/invoke methods | Key point |
 |---|---|---|---|---|
 | **Tool** | Usually model-selected | `get_incident(incident_id)` | `tools/list`, `tools/call` | Executable operation; may read or write |
 | **Resource** | Application-selected | `incident://severity-policy` | `resources/list`, `resources/read` | URI-addressed context; not automatically a model tool |

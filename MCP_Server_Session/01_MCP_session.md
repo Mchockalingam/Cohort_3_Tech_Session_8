@@ -35,10 +35,10 @@ Protocol: the shared "language" they speak.
 
 **What a server can offer:**
 
-Tools: actions, like "create an issue".
-Resources: data to read, like files or docs.
-Prompts: reusable templates.
-Example flow: You ask "List my open PRs" → the AI picks the GitHub MCP server's tool → the server calls GitHub → the result returns → the AI answers you.
+**Tools:** actions, like "create an issue".
+**Resources:** data to read, like files or docs.
+**Prompts:** reusable templates.
+**Example flow:** You ask "List my open PRs" → the AI picks the GitHub MCP server's tool → the server calls GitHub → the result returns → the AI answers you.
 
 **Why it matters:**
 Build a tool once and it works with any MCP-compatible AI.

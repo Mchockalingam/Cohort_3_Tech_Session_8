@@ -47,8 +47,8 @@
   },
   "audit": [
     {
-      "ts": "2026-12-11T10:40:28Z",
-      "request_id": "a67ac2f3a757",
+      "ts": "2026-12-11T10:47:24Z",
+      "request_id": "2fcf69762c8f",
       "server": "incidents",
       "tool": "propose_mitigation",
       "principal": "support-engineer-demo",
@@ -59,8 +59,8 @@
       "detail": null
     },
     {
-      "ts": "2026-12-11T10:40:28Z",
-      "request_id": "ba1419a03fb6",
+      "ts": "2026-12-11T10:47:24Z",
+      "request_id": "240197f20141",
       "server": "incidents",
       "tool": "propose_mitigation",
       "principal": "support-engineer-demo",
@@ -71,8 +71,8 @@
       "detail": null
     },
     {
-      "ts": "2026-12-11T10:40:28Z",
-      "request_id": "1ea5e316c561",
+      "ts": "2026-12-11T10:47:24Z",
+      "request_id": "e094410f51eb",
       "server": "approval-path",
       "tool": "approve",
       "principal": "support-engineer-demo",
@@ -83,8 +83,8 @@
       "detail": "PRP-7985dbfdd3a60bb7 by reviewer-owner-01: reviewer lacks required role"
     },
     {
-      "ts": "2026-12-11T10:40:28Z",
-      "request_id": "8f9adf3e3b6d",
+      "ts": "2026-12-11T10:47:24Z",
+      "request_id": "3abce773b535",
       "server": "approval-path",
       "tool": "approve",
       "principal": "support-engineer-demo",

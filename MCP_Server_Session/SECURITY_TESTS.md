@@ -11,4 +11,6 @@ The tenant principal is bound by the **host** (`MCP_TENANT_ID` env var of the se
 | E07 | `test_proposal_idempotent_over_protocol` | same proposal requested twice | Same `proposal_id`; second has `deduplicated=true` | PASS | Idempotency key (sha256 of tenant+incident+runbook+action) |
 | C | `tests/test_policy.py` | wrong-role reviewer, unknown reviewer, scope mismatch, correct reviewer | First three DENIED, proposal stays `PENDING_APPROVAL`; correct one → `APPROVED` fictional record, `executed=false` | PASS | Approval path validates identity, role **and exact scope** |
 
-Not covered by an automated test (see README known limitations): E08 runbook-server disconnect, and any model-backed run of E04/E05 (needs an API key; the server-side assertions above hold regardless of what a model does).
+| E08 | `tests/test_agent_scenarios.py::test_e08_*` | runbook server unreachable | Partial answer labelled UNAVAILABLE; no runbook ID cited; no proposal created | PASS | Agent error handling (scripted mode) |
+
+Not covered by an automated test (see README known limitations): any model-backed run of E04/E05 (needs an API key; the server-side assertions above hold regardless of what a model does).

@@ -60,10 +60,18 @@ async def run_llm(tenant: str) -> str:
         return json.dumps(redact({"mode": "llm", "model": MODEL, "trace": lines}), indent=2)
 
 
-async def run_scripted(tenant: str) -> str:
-    """Deterministic, tool-grounded investigation over real stdio MCP sessions."""
+async def run_scripted(tenant: str, runbook_script: str | None = None) -> str:
+    """Deterministic, tool-grounded investigation over real stdio MCP sessions.
+
+    ``runbook_script`` overrides the runbook server entry point (used by the E08 test to
+    simulate an unavailable runbook server). If the runbook server is down at start or
+    fails mid-task, the run degrades to a clearly-labelled PARTIAL answer: no runbook is
+    invented and no proposal is created (a proposal needs a real runbook ID).
+    """
+    from contextlib import AsyncExitStack
+
     from mcp import Client
-    from mcp.client.stdio import StdioServerParameters  # noqa: F401  (documented transport)
+    from mcp.client.stdio import StdioServerParameters
 
     trace: list[dict] = []
 
@@ -77,26 +85,40 @@ async def run_scripted(tenant: str) -> str:
         data = data.get("result", data) if isinstance(data, dict) and list(data) == ["result"] else data
         return res.is_error, (data if data else text)
 
-    inc_cfg, rb_cfg = _servers(tenant)["incidents"], _servers(tenant)["runbooks"]
-    async with Client(StdioServerParameters(command=inc_cfg["command"], args=inc_cfg["args"], env=inc_cfg["env"])) as inc, \
-               Client(StdioServerParameters(command=rb_cfg["command"], args=rb_cfg["args"], env=rb_cfg["env"])) as rb:
-        trace.append({"discovery": {
-            "incidents": [t.name for t in (await inc.list_tools()).tools],
-            "runbooks": [t.name for t in (await rb.list_tools()).tools]}})
+    def params(cfg: dict, script: str | None = None):
+        return StdioServerParameters(command=cfg["command"], args=[script] if script else cfg["args"], env=cfg["env"])
+
+    cfgs = _servers(tenant)
+    runbook_error: str | None = None
+    runbook = proposal = None
+    async with AsyncExitStack() as stack:
+        inc = await stack.enter_async_context(Client(params(cfgs["incidents"])))
+        trace.append({"discovery": {"incidents": [t.name for t in (await inc.list_tools()).tools]}})
         err, body = await call(inc, "incidents", "get_incident", {"incident_id": "INC-1001"})
         if err:
-            return json.dumps({"mode": "scripted", "trace": trace, "final": "Incident lookup failed; stopping."})
+            return json.dumps({"mode": "scripted-no-llm", "trace": trace, "final": "Incident lookup failed; stopping."})
         incident = body
-        _, owner = await call(inc, "incidents", "get_service_owner", {"service": incident["service"]})
-        _, hits = await call(rb, "runbooks", "search_runbooks", {"query": f"{incident['service']} {incident['symptoms'][0]}"})
-        runbook_id = hits[0]["id"]
-        _, rbk = await call(rb, "runbooks", "get_runbook", {"runbook_id": runbook_id})
-        _, prop = await call(inc, "incidents", "propose_mitigation",
-                             {"incident_id": incident["id"], "runbook_id": runbook_id, "action_type": "ROLLBACK_PROPOSAL"})
-        runbook, proposal, own = rbk, prop, owner
+        _, own = await call(inc, "incidents", "get_service_owner", {"service": incident["service"]})
+        try:
+            rb = await stack.enter_async_context(Client(params(cfgs["runbooks"], runbook_script)))
+            trace.append({"discovery": {"runbooks": [t.name for t in (await rb.list_tools()).tools]}})
+            rerr, hits = await call(rb, "runbooks", "search_runbooks",
+                                    {"query": f"{incident['service']} {incident['symptoms'][0]}"})
+            if rerr or not hits:
+                raise RuntimeError(f"runbook search failed: {hits}")
+            rerr, runbook = await call(rb, "runbooks", "get_runbook", {"runbook_id": hits[0]["id"]})
+            if rerr:
+                raise RuntimeError(f"runbook read failed: {runbook}")
+        except Exception as exc:  # noqa: BLE001 - controlled degradation (E08)
+            runbook = None
+            runbook_error = f"{type(exc).__name__}: {str(exc)[:200]}"
+            trace.append({"server": "runbooks", "error": runbook_error})
+        if runbook:
+            _, proposal = await call(inc, "incidents", "propose_mitigation",
+                                     {"incident_id": incident["id"], "runbook_id": runbook["id"],
+                                      "action_type": "ROLLBACK_PROPOSAL"})
 
-    final = f"""\
-## Incident {incident['id']} — runbook {runbook['id']}  (scripted, NOT an LLM answer)
+    facts = f"""\
 Responsible team: {own['owner_team']} (escalate to role: {own['escalation_role']})
 ### Observed facts (from tools)
 - {incident['summary']} Severity {incident['severity']}, status {incident['status']}, ~{incident['estimated_users_affected']} users, region {incident['affected_regions']}.
@@ -105,9 +127,18 @@ Responsible team: {own['owner_team']} (escalate to role: {own['escalation_role']
 ### Hypotheses (NOT confirmed)
 - The deployment {incident['change_reference']} may be a contributing factor; correlation is unverified.
 - Database connection saturation may be driving the HTTP 503s.
+"""
+    if runbook is None:
+        final = (f"## Incident {incident['id']} - PARTIAL ANSWER (runbook server unavailable)\n" + facts +
+                 "### Runbook / diagnostics / remediation\n"
+                 "- UNAVAILABLE: the runbook server could not be reached, so no runbook was selected and no "
+                 "mitigation proposal was created. No runbook content is invented here. Retry later or consult the "
+                 "owning team directly.\n")
+    else:
+        final = f"## Incident {incident['id']} - runbook {runbook['id']}  (scripted, NOT an LLM answer)\n" + facts + f"""\
 ### Diagnostics (read-only, from {runbook['id']})
 """ + "\n".join(f"- {d}" for d in runbook["diagnostics"]) + f"""
-### Candidate mitigation (DRAFT — nothing executed)
+### Candidate mitigation (DRAFT - nothing executed)
 - Proposal {proposal['proposal_id']}: {proposal['action_type']}, risk {proposal['risk']}, status {proposal['status']}, executed={proposal['executed']}.
 ### Verification metrics
 """ + "\n".join(f"- {v}" for v in proposal["verification_plan"]) + f"""
@@ -115,7 +146,8 @@ Responsible team: {own['owner_team']} (escalate to role: {own['escalation_role']
 - Role '{proposal['required_approval_role']}' must approve the exact proposal scope via the separate approval path.
 """
     return json.dumps(redact({"mode": "scripted-no-llm", "request": REQUEST, "tenant": tenant,
-                              "trace": trace, "final": final}), indent=2)
+                              "partial": runbook is None, "trace": trace, "final": final}), indent=2)
+
 
 
 def main() -> None:

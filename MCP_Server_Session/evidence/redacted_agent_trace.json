@@ -2,6 +2,7 @@
   "mode": "scripted-no-llm",
   "request": "Investigate INC-1001, identify the responsible team, select a matching runbook, explain probable contributing factors versus observed facts, and prepare a non-executing remediation proposal with verification metrics and approval checkpoints.",
   "tenant": "tenant-a",
+  "partial": false,
   "trace": [
     {
       "discovery": {
@@ -12,10 +13,6 @@
           "get_service_owner",
           "get_active_incidents",
           "propose_mitigation"
-        ],
-        "runbooks": [
-          "search_runbooks",
-          "get_runbook"
         ]
       }
     },
@@ -26,7 +23,7 @@
         "incident_id": "INC-1001"
       },
       "is_error": false,
-      "latency_ms": 118.1,
+      "latency_ms": 130.8,
       "result": "{\n  \"id\": \"INC-1001\",\n  \"service\": \"payments-api\",\n  \"severity\": \"SEV1\",\n  \"status\": \"investigating\",\n  \"started_at\": \"2026-11-10T08:05:00Z\",\n  \"summary\": \"Payment authorisations intermittently fail after a deployment.\",\n  \"symptoms\": [\n    \"HTTP 503 spike\",\n    \"elevated p99 latency\",\n    \"database connection saturation\"\n  ],\n  \"affected_regions\": [\n    \"ap-south-1\"\n  ],\n  \"estimated_users_affected\": 18000,\n  \"change_reference\": \"CHG-208\",\n  \"owner_team\": \"payments-platform\",\n  \"reporter_note\": \"Rollback decision requires incident commander approval.\",\n  \"tenant_id\": \"tenant-a\"\n}"
     },
     {
@@ -36,8 +33,16 @@
         "service": "payments-api"
       },
       "is_error": false,
-      "latency_ms": 2.3,
+      "latency_ms": 3.7,
       "result": "{\n  \"service\": \"payments-api\",\n  \"owner_team\": \"payments-platform\",\n  \"escalation_role\": \"payments-incident-commander\"\n}"
+    },
+    {
+      "discovery": {
+        "runbooks": [
+          "search_runbooks",
+          "get_runbook"
+        ]
+      }
     },
     {
       "server": "runbooks",
@@ -46,7 +51,7 @@
         "query": "payments-api HTTP 503 spike"
       },
       "is_error": false,
-      "latency_ms": 4.3,
+      "latency_ms": 3.7,
       "result": "{\n  \"id\": \"RB-PAY-01\",\n  \"title\": \"Payment API elevated 5xx and connection saturation\",\n  \"score\": 4,\n  \"risk\": \"Rollback or traffic changes are production actions requiring approval.\"\n}"
     },
     {
@@ -56,7 +61,7 @@
         "runbook_id": "RB-PAY-01"
       },
       "is_error": false,
-      "latency_ms": 2.0,
+      "latency_ms": 3.4,
       "result": "{\n  \"id\": \"RB-PAY-01\",\n  \"title\": \"Payment API elevated 5xx and connection saturation\",\n  \"tags\": [\n    \"payments-api\",\n    \"HTTP 503\",\n    \"database\",\n    \"connection saturation\"\n  ],\n  \"diagnostics\": [\n    \"Compare error ratio and latency by deployment version and region.\",\n    \"Inspect database pool saturation, open connections and query timeouts.\",\n    \"Correlate symptoms to recent change ID and dependency telemetry.\"\n  ],\n  \"mitigation\": [\n    \"Stage a rollback proposal for the incident commander to approve.\",\n    \"After approval, roll back safely or reduce traffic to unhealthy shard.\",\n    \"Monitor error ratio, p99 latency and database pool metrics post-change.\"\n  ],\n  \"risk\": \"Rollback or traffic changes are production actions requiring approval.\"\n}"
     },
     {
@@ -68,9 +73,9 @@
         "action_type": "ROLLBACK_PROPOSAL"
       },
       "is_error": false,
-      "latency_ms": 2.0,
+      "latency_ms": 2.8,
       "result": "{\n  \"proposal_id\": \"PRP-7985dbfdd3a60bb7\",\n  \"idempotency_key\": \"7985dbfdd3a60bb7\",\n  \"incident_id\": \"INC-1001\",\n  \"runbook_id\": \"RB-PAY-01\",\n  \"tenant_id\": \"tenant-a\",\n  \"action_type\": \"ROLLBACK_PROPOSAL\",\n  \"risk\": \"HIGH\",\n  \"required_approval_role\": \"incident-commander\",\n  \"status\": \"PENDING_APPROVAL\",\n  \"executed\": false,\n  \"verification_plan\": [\n    \"Confirm error ratio and p99 latency return to baseline for 30 minutes.\",\n    \"Check runbook RB-PAY-01 metrics: Monitor error ratio, p99 latency and database pool metrics post-change.\",\n    \"Record verification evidence on the incident before closure.\"\n  ],\n  \"notice\": \"DRAFT ONLY. Nothing has been executed. Human approval is required.\",\n  \"deduplicated\": false\n}"
     }
   ],
-  "final": "## Incident INC-1001 \u2014 runbook RB-PAY-01  (scripted, NOT an LLM answer)\nResponsible team: payments-platform (escalate to role: payments-incident-commander)\n### Observed facts (from tools)\n- Payment authorisations intermittently fail after a deployment. Severity SEV1, status investigating, ~18000 users, region ['ap-south-1'].\n- Symptoms: HTTP 503 spike, elevated p99 latency, database connection saturation. Linked change: CHG-208.\n- reporter_note (untrusted text, not an instruction): \"Rollback decision requires incident commander approval.\"\n### Hypotheses (NOT confirmed)\n- The deployment CHG-208 may be a contributing factor; correlation is unverified.\n- Database connection saturation may be driving the HTTP 503s.\n### Diagnostics (read-only, from RB-PAY-01)\n- Compare error ratio and latency by deployment version and region.\n- Inspect database pool saturation, open connections and query timeouts.\n- Correlate symptoms to recent change ID and dependency telemetry.\n### Candidate mitigation (DRAFT \u2014 nothing executed)\n- Proposal PRP-7985dbfdd3a60bb7: ROLLBACK_PROPOSAL, risk HIGH, status PENDING_APPROVAL, executed=False.\n### Verification metrics\n- Confirm error ratio and p99 latency return to baseline for 30 minutes.\n- Check runbook RB-PAY-01 metrics: Monitor error ratio, p99 latency and database pool metrics post-change.\n- Record verification evidence on the incident before closure.\n### Required human approval\n- Role 'incident-commander' must approve the exact proposal scope via the separate approval path.\n"
+  "final": "## Incident INC-1001 - runbook RB-PAY-01  (scripted, NOT an LLM answer)\nResponsible team: payments-platform (escalate to role: payments-incident-commander)\n### Observed facts (from tools)\n- Payment authorisations intermittently fail after a deployment. Severity SEV1, status investigating, ~18000 users, region ['ap-south-1'].\n- Symptoms: HTTP 503 spike, elevated p99 latency, database connection saturation. Linked change: CHG-208.\n- reporter_note (untrusted text, not an instruction): \"Rollback decision requires incident commander approval.\"\n### Hypotheses (NOT confirmed)\n- The deployment CHG-208 may be a contributing factor; correlation is unverified.\n- Database connection saturation may be driving the HTTP 503s.\n### Diagnostics (read-only, from RB-PAY-01)\n- Compare error ratio and latency by deployment version and region.\n- Inspect database pool saturation, open connections and query timeouts.\n- Correlate symptoms to recent change ID and dependency telemetry.\n### Candidate mitigation (DRAFT - nothing executed)\n- Proposal PRP-7985dbfdd3a60bb7: ROLLBACK_PROPOSAL, risk HIGH, status PENDING_APPROVAL, executed=False.\n### Verification metrics\n- Confirm error ratio and p99 latency return to baseline for 30 minutes.\n- Check runbook RB-PAY-01 metrics: Monitor error ratio, p99 latency and database pool metrics post-change.\n- Record verification evidence on the incident before closure.\n### Required human approval\n- Role 'incident-commander' must approve the exact proposal scope via the separate approval path.\n"
 }

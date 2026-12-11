@@ -121,7 +121,7 @@ sequenceDiagram
     Host-->>User: Grounded analysis + approval boundary
 ```
 
-In this session the data comes from **fictional, in-memory records** rather than live ITSM or knowledge APIs. The design makes it possible to demonstrate MCP without corporate credentials or accidental production changes.
+In this example the data comes from **sample, in-memory records** rather than live ITSM or knowledge APIs. The design makes it possible to demonstrate MCP without corporate credentials or accidental production changes.
 
 ### 3.4 Design implications
 

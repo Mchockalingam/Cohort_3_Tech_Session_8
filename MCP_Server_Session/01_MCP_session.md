@@ -32,7 +32,8 @@ By the end, you should be able to:
 Host/Client: the AI app (VS Code, Copilot) that wants to do things.
 MCP Server: a small program that exposes capabilities, such as GitHub, a database, or files.
 Protocol: the shared "language" they speak.
-What a server can offer:
+
+**What a server can offer:**
 
 Tools: actions, like "create an issue".
 Resources: data to read, like files or docs.

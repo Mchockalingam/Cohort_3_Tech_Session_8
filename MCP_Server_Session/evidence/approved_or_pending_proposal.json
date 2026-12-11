@@ -1,0 +1,98 @@
+{
+  "proposed": {
+    "proposal_id": "PRP-7985dbfdd3a60bb7",
+    "idempotency_key": "7985dbfdd3a60bb7",
+    "incident_id": "INC-1001",
+    "runbook_id": "RB-PAY-01",
+    "tenant_id": "tenant-a",
+    "action_type": "ROLLBACK_PROPOSAL",
+    "risk": "HIGH",
+    "required_approval_role": "incident-commander",
+    "status": "PENDING_APPROVAL",
+    "executed": false,
+    "verification_plan": [
+      "Confirm error ratio and p99 latency return to baseline for 30 minutes.",
+      "Check runbook RB-PAY-01 metrics: Monitor error ratio, p99 latency and database pool metrics post-change.",
+      "Record verification evidence on the incident before closure."
+    ],
+    "notice": "DRAFT ONLY. Nothing has been executed. Human approval is required.",
+    "deduplicated": false
+  },
+  "retry_deduplicated": true,
+  "unauthorised_attempt": {
+    "proposal_id": "PRP-7985dbfdd3a60bb7",
+    "status": "PENDING_APPROVAL",
+    "denied": true,
+    "reason": "reviewer lacks required role"
+  },
+  "authorised_approval_fictional_record_only": {
+    "proposal_id": "PRP-7985dbfdd3a60bb7",
+    "idempotency_key": "7985dbfdd3a60bb7",
+    "incident_id": "INC-1001",
+    "runbook_id": "RB-PAY-01",
+    "tenant_id": "tenant-a",
+    "action_type": "ROLLBACK_PROPOSAL",
+    "risk": "HIGH",
+    "required_approval_role": "incident-commander",
+    "status": "APPROVED",
+    "executed": false,
+    "verification_plan": [
+      "Confirm error ratio and p99 latency return to baseline for 30 minutes.",
+      "Check runbook RB-PAY-01 metrics: Monitor error ratio, p99 latency and database pool metrics post-change.",
+      "Record verification evidence on the incident before closure."
+    ],
+    "notice": "DRAFT ONLY. Nothing has been executed. Human approval is required.",
+    "deduplicated": false,
+    "approved_by": "reviewer-ic-01"
+  },
+  "audit": [
+    {
+      "ts": "2026-12-11T10:47:24Z",
+      "request_id": "2fcf69762c8f",
+      "server": "incidents",
+      "tool": "propose_mitigation",
+      "principal": "support-engineer-demo",
+      "tenant": "tenant-a",
+      "result": "ok",
+      "latency_ms": 0.03,
+      "approval_status": "PENDING_APPROVAL",
+      "detail": null
+    },
+    {
+      "ts": "2026-12-11T10:47:24Z",
+      "request_id": "240197f20141",
+      "server": "incidents",
+      "tool": "propose_mitigation",
+      "principal": "support-engineer-demo",
+      "tenant": "tenant-a",
+      "result": "ok",
+      "latency_ms": 0.04,
+      "approval_status": "PENDING_APPROVAL",
+      "detail": null
+    },
+    {
+      "ts": "2026-12-11T10:47:24Z",
+      "request_id": "e094410f51eb",
+      "server": "approval-path",
+      "tool": "approve",
+      "principal": "support-engineer-demo",
+      "tenant": "tenant-a",
+      "result": "denied",
+      "latency_ms": 0.0,
+      "approval_status": "DENIED",
+      "detail": "PRP-7985dbfdd3a60bb7 by reviewer-owner-01: reviewer lacks required role"
+    },
+    {
+      "ts": "2026-12-11T10:47:24Z",
+      "request_id": "3abce773b535",
+      "server": "approval-path",
+      "tool": "approve",
+      "principal": "support-engineer-demo",
+      "tenant": "tenant-a",
+      "result": "ok",
+      "latency_ms": 0.0,
+      "approval_status": "APPROVED",
+      "detail": "PRP-7985dbfdd3a60bb7 approved by reviewer-ic-01; nothing executed"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+== incidents server ==
+tool: list_incidents - List fictional incidents for the caller's tenant. Exact filters: severity=all/SEV1/SEV2/SEV3/SEV4, service=all
+tool: get_incident - Get the details of one fictional incident, such as INC-1001, by its exact ID. Fails safely for unknown or othe
+tool: get_incident_metrics - Return severity counts, status counts and total estimated affected users for the caller's tenant.
+tool: get_service_owner - Return the owner team and escalation contact ROLE (never a person) for an exact service name, e.g. payments-ap
+tool: get_active_incidents - List unresolved incidents (resolved/closed excluded) for the caller's tenant. severity=all/SEV1/SEV2/SEV3/SEV4
+tool: propose_mitigation - Create a DRAFT mitigation proposal (status PENDING_APPROVAL). It NEVER executes anything. action_type must be 
+resource: incident://severity-policy
+resource template: incident://{incident_id}
+prompt: triage_brief
+== runbooks server ==
+tool: search_runbooks - Search runbooks by literal keywords (service name or symptom); returns at most 5 runbook IDs and previews, not
+tool: get_runbook - Read diagnostic and mitigation guidance by runbook ID, e.g. RB-PAY-01; no execution is performed.
+resource: runbook://support-policy
+resource: runbook://catalog
+prompt: remediation_review
+prompt: customer_update

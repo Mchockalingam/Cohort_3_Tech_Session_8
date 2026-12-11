@@ -43,21 +43,56 @@ def _servers(tenant: str) -> dict:
     }
 
 
-async def run_llm(tenant: str) -> str:
+async def probe_servers(servers: dict, timeout: float = 15.0) -> tuple[dict, list[str]]:
+    """Check each MCP server can start and answer tools/list; return (healthy_servers, down_names).
+
+    Lets the LLM agent degrade gracefully (E08) instead of crashing when one server is down:
+    unavailable servers are removed from the adapter config before the agent is built.
+    """
+    from mcp import Client
+    from mcp.client.stdio import StdioServerParameters
+
+    healthy: dict = {}
+    down: list[str] = []
+    for name, cfg in servers.items():
+        try:
+            params = StdioServerParameters(command=cfg["command"], args=cfg["args"], env=cfg["env"])
+            async with asyncio.timeout(timeout):
+                async with Client(params) as client:
+                    await client.list_tools()
+            healthy[name] = cfg
+        except Exception:  # noqa: BLE001 - any startup failure means "unavailable"
+            down.append(name)
+    return healthy, down
+
+
+def outage_notice(down: list[str]) -> str:
+    """Extra system-prompt text telling the model which sources are unavailable."""
+    if not down:
+        return ""
+    return (f" NOTICE: MCP server(s) {', '.join(down)} are UNAVAILABLE. Give a clearly labelled PARTIAL answer "
+            "from the remaining sources, state what is missing, do NOT invent runbooks or incident facts, "
+            "and do NOT create a mitigation proposal without a real runbook ID.")
+
+
+async def run_llm(tenant: str, servers: dict | None = None) -> str:
     from langchain.agents import create_agent
     from langchain.mcp import MCPAdapter
     if MODEL.startswith("openai:") and not os.environ.get("OPENAI_API_KEY"):
         raise SystemExit("Set OPENAI_API_KEY (or MCP_DEMO_MODEL for another provider), or use --scripted.")
-    async with MCPAdapter({"mcpServers": _servers(tenant)}) as adapter:
+    healthy, down = await probe_servers(servers or _servers(tenant))
+    if not healthy:
+        return json.dumps({"mode": "llm", "final": "All MCP servers unavailable; no answer produced."})
+    async with MCPAdapter({"mcpServers": healthy}) as adapter:
         tools = await adapter.list_tools()
-        agent = create_agent(model=MODEL, tools=tools, system_prompt=SYSTEM_PROMPT)
+        agent = create_agent(model=MODEL, tools=tools, system_prompt=SYSTEM_PROMPT + outage_notice(down))
         resp = await agent.ainvoke({"messages": [{"role": "user", "content": REQUEST}]},
                                    config={"recursion_limit": 16})  # bounded iterations
         lines = []
         for m in resp["messages"]:
             lines.append(f"[{getattr(m, 'type', '?')}] {getattr(m, 'content', '')} "
                          f"{getattr(m, 'tool_calls', '') or ''}")
-        return json.dumps(redact({"mode": "llm", "model": MODEL, "trace": lines}), indent=2)
+        return json.dumps(redact({"mode": "llm", "model": MODEL, "servers_down": down, "trace": lines}), indent=2)
 
 
 async def run_scripted(tenant: str, runbook_script: str | None = None) -> str:

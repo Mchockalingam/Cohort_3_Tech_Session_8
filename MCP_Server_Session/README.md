@@ -88,7 +88,7 @@ Python 3.13 (3.11+ required) · `mcp` 2.x (`MCPServer`, in-process `Client`) · 
 ```bash
 python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 python -m pip install "mcp>=2.0,<3.0"
-python -m unittest discover -s tests -v              # 29 tests (unit, policy, protocol, security, agent scenarios E01/E08)
+python -m unittest discover -s tests -v              # 31 tests (unit, policy, protocol, security, agent scenarios E01/E08)
 python code/copilot.py --scripted                    # real stdio MCP calls to BOTH servers -> evidence/redacted_agent_trace.json
 python code/make_evidence.py                         # discovery + proposal/approval audit evidence
 ```
@@ -101,7 +101,7 @@ LLM-backed run (provider charges apply): `export OPENAI_API_KEY=...; python code
 | B | `code/copilot.py` (LLM via MCPAdapter with `recursion_limit=16`, plus `--scripted` no-LLM mode) |
 | C | `code/proposals.py` (`propose_mitigation`, whitelist, idempotency key), `code/approval_policy.py` (separate non-MCP approval path) |
 | D | `tests/test_mcp_inprocess.py`, `SECURITY_TESTS.md`, tenant ids + injected `INC-1005` |
-| E | `tests/` (29 tests), `code/audit.py` (request_id, tool, principal/tenant, result, latency, approval status; secrets redacted) |
+| E | `tests/` (31 tests), `code/audit.py` (request_id, tool, principal/tenant, result, latency, approval status; secrets redacted) |
 | F | `ARCHITECTURE.md` |
 
 ## Design decisions
@@ -120,7 +120,7 @@ Evidence files are in `evidence/`.
 
 ## Known limitations (honest status)
 - **No LLM-backed run was performed**: no API key was used and `langchain.mcp` was not installed. `copilot.py` LLM mode is written to the starter's API but **untested**. The recorded trace is the deterministic scripted mode, which does make real MCP calls, but its answer text is templated, not model reasoning. Task B's "model-backed" credit is therefore not demonstrated.
-- E08 is implemented for the scripted (no-LLM) agent and tested (`tests/test_agent_scenarios.py`): runbook server down at start or failing mid-task gives a labelled PARTIAL answer with no invented runbook and no proposal. The same behaviour for the LLM agent relies on its system prompt and is untested.
+- E08 is implemented for the scripted (no-LLM) agent and tested (`tests/test_agent_scenarios.py`): runbook server down at start or failing mid-task gives a labelled PARTIAL answer with no invented runbook and no proposal. For the LLM agent, `probe_servers()` drops a dead server before the agent is built and `outage_notice()` tells the model to give a partial answer; those two pieces are tested without a model, but how the model actually words its answer is untested.
 - Proposal store and audit records are in-memory per process; approval demo is a Python call, not a UI.
 - Stretch goals (HTTP + OAuth, LangGraph interrupt, etc.) not attempted. The HTTP server remains loopback/unauthenticated.
 

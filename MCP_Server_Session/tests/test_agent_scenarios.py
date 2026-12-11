@@ -36,5 +36,22 @@ class TestScriptedAgent(unittest.TestCase):
         self.assertTrue(any(t.get("server") == "runbooks" and "error" in t for t in out["trace"]))
 
 
+class TestLlmAgentOutageHandling(unittest.TestCase):
+    """E08 for the LLM agent: the model-independent part (probe + prompt notice) is tested here."""
+
+    def test_probe_drops_dead_server_and_keeps_healthy_one(self):
+        servers = copilot._servers("tenant-a")
+        servers["runbooks"] = {**servers["runbooks"], "args": [str(Path(__file__).parent / "missing.py")]}
+        healthy, down = asyncio.run(copilot.probe_servers(servers))
+        self.assertEqual(down, ["runbooks"])
+        self.assertEqual(list(healthy), ["incidents"])
+
+    def test_notice_forbids_inventing_runbooks(self):
+        self.assertEqual(copilot.outage_notice([]), "")
+        notice = copilot.outage_notice(["runbooks"])
+        self.assertIn("UNAVAILABLE", notice)
+        self.assertIn("do NOT invent", notice)
+
+
 if __name__ == "__main__":
     unittest.main()

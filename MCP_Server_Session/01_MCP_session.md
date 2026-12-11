@@ -22,6 +22,29 @@ By the end, you should be able to:
 
 **Required software:** Python 3.11+, virtual environment or `uv`, terminal and editor. Optional: Node.js for MCP Inspector; OpenAI API key for agent demonstrations. The no-LLM protocol lab does **not** need an API key.
 
+**MCP (Model Context Protocol) in plain words**
+
+**What it is:** An open standard that lets AI apps (like Copilot or Claude) connect to external tools and data in one consistent way.
+
+**Analogy:** MCP is like USB-C for AI. Before USB-C, every device needed its own cable. Before MCP, every AI app needed custom code for every tool. Now one standard plug works for all.
+
+**The three parts:**
+Host/Client: the AI app (VS Code, Copilot) that wants to do things.
+MCP Server: a small program that exposes capabilities, such as GitHub, a database, or files.
+Protocol: the shared "language" they speak.
+What a server can offer:
+
+Tools: actions, like "create an issue".
+Resources: data to read, like files or docs.
+Prompts: reusable templates.
+Example flow: You ask "List my open PRs" → the AI picks the GitHub MCP server's tool → the server calls GitHub → the result returns → the AI answers you.
+
+**Why it matters:**
+Build a tool once and it works with any MCP-compatible AI.
+The AI gets real, current data instead of guessing.
+Access is controlled by what each server exposes.
+One-liner for the team: "MCP is a universal connector that lets AI safely use our tools and data."
+
 ## 2. What problem does MCP solve?
 
 A traditional AI agent integration has two coupled pieces: (1) the model's provider specific tool schema and (2) bespoke Python/JavaScript glue that authenticates to each enterprise API. An agent connecting to a CRM, ticketing system, Git provider, vector store and database often needs separate adapters, documentation, retry logic, access controls and lifecycle management.

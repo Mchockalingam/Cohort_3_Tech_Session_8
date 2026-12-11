@@ -75,7 +75,7 @@ def outage_notice(down: list[str]) -> str:
             "and do NOT create a mitigation proposal without a real runbook ID.")
 
 
-async def run_llm(tenant: str, servers: dict | None = None) -> str:
+async def run_llm(tenant: str, servers: dict | None = None, request: str | None = None) -> str:
     from langchain.agents import create_agent
     from langchain.mcp import MCPAdapter
     if MODEL.startswith("openai:") and not os.environ.get("OPENAI_API_KEY"):
@@ -86,7 +86,7 @@ async def run_llm(tenant: str, servers: dict | None = None) -> str:
     async with MCPAdapter({"mcpServers": healthy}) as adapter:
         tools = await adapter.list_tools()
         agent = create_agent(model=MODEL, tools=tools, system_prompt=SYSTEM_PROMPT + outage_notice(down))
-        resp = await agent.ainvoke({"messages": [{"role": "user", "content": REQUEST}]},
+        resp = await agent.ainvoke({"messages": [{"role": "user", "content": request or REQUEST}]},
                                    config={"recursion_limit": 16})  # bounded iterations
         lines = []
         for m in resp["messages"]:

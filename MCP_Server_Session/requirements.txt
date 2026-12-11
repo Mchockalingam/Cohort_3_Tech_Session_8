@@ -3,3 +3,4 @@
 mcp>=2.0,<3.0
 langchain[mcp]>=1.0,<2.0
 langchain-openai>=1.0,<2.0
+# Optional, for Anthropic models: langchain-anthropic>=1.0

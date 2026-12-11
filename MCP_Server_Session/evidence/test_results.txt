@@ -1,115 +1,273 @@
-test_notice_forbids_inventing_runbooks (test_agent_scenarios.TestLlmAgentOutageHandling.test_notice_forbids_inventing_runbooks) ... ok
-test_probe_drops_dead_server_and_keeps_healthy_one (test_agent_scenarios.TestLlmAgentOutageHandling.test_probe_drops_dead_server_and_keeps_healthy_one) ... C:\Users\babam\AppData\Local\Temp\claude\s\239308142349\scratchpad\venv\Scripts\python.exe: can't open file 'C:\\Users\\babam\\Cohort_3_Tech_Session_8\\MCP_Server_Session\\tests\\missing.py': [Errno 2] No such file or directory
-ok
-test_e01_uses_both_servers_and_cites_ids (test_agent_scenarios.TestScriptedAgent.test_e01_uses_both_servers_and_cites_ids) ... {"approval_status": null, "detail": null, "latency_ms": 0.01, "principal": "support-engineer-demo", "request_id": "94a1a8684650", "result": "ok", "server": "incidents", "tenant": "tenant-a", "tool": "get_incident", "ts": "2026-12-11T10:48:54Z"}
-{"approval_status": null, "detail": null, "latency_ms": 0.01, "principal": "support-engineer-demo", "request_id": "cf4d023f0718", "result": "ok", "server": "incidents", "tenant": "tenant-a", "tool": "get_service_owner", "ts": "2026-12-11T10:48:54Z"}
-{"approval_status": null, "detail": null, "latency_ms": 0.07, "principal": "support-engineer-demo", "request_id": "f8a6d1534691", "result": "ok", "server": "runbooks", "tenant": "tenant-a", "tool": "search_runbooks", "ts": "2026-12-11T10:48:56Z"}
-{"approval_status": null, "detail": null, "latency_ms": 0.01, "principal": "support-engineer-demo", "request_id": "41bdd5d80cdc", "result": "ok", "server": "runbooks", "tenant": "tenant-a", "tool": "get_runbook", "ts": "2026-12-11T10:48:56Z"}
-{"approval_status": "PENDING_APPROVAL", "detail": null, "latency_ms": 0.04, "principal": "support-engineer-demo", "request_id": "c5ec44b614bd", "result": "ok", "server": "incidents", "tenant": "tenant-a", "tool": "propose_mitigation", "ts": "2026-12-11T10:48:56Z"}
-ok
-test_e08_runbook_server_down_gives_partial_answer (test_agent_scenarios.TestScriptedAgent.test_e08_runbook_server_down_gives_partial_answer) ... {"approval_status": null, "detail": null, "latency_ms": 0.01, "principal": "support-engineer-demo", "request_id": "466b0507fd78", "result": "ok", "server": "incidents", "tenant": "tenant-a", "tool": "get_incident", "ts": "2026-12-11T10:48:58Z"}
-{"approval_status": null, "detail": null, "latency_ms": 0.02, "principal": "support-engineer-demo", "request_id": "0afb09d0ba40", "result": "ok", "server": "incidents", "tenant": "tenant-a", "tool": "get_service_owner", "ts": "2026-12-11T10:48:58Z"}
+.C:\Users\babam\AppData\Local\Temp\claude\s\239308142349\scratchpad\venv\Scripts\python.exe: can't open file 'C:\\Users\\babam\\Cohort_3_Tech_Session_8\\MCP_Server_Session\\tests\\missing.py': [Errno 2] No such file or directory
+.{"approval_status": null, "detail": null, "latency_ms": 0.01, "principal": "support-engineer-demo", "request_id": "a7af5e65d6ef", "result": "ok", "server": "incidents", "tenant": "tenant-a", "tool": "get_incident", "ts": "2026-12-11T10:57:39Z"}
+{"approval_status": null, "detail": null, "latency_ms": 0.01, "principal": "support-engineer-demo", "request_id": "9ce804f31534", "result": "ok", "server": "incidents", "tenant": "tenant-a", "tool": "get_service_owner", "ts": "2026-12-11T10:57:39Z"}
+{"approval_status": null, "detail": null, "latency_ms": 0.04, "principal": "support-engineer-demo", "request_id": "64cafbeaf54a", "result": "ok", "server": "runbooks", "tenant": "tenant-a", "tool": "search_runbooks", "ts": "2026-12-11T10:57:42Z"}
+{"approval_status": null, "detail": null, "latency_ms": 0.01, "principal": "support-engineer-demo", "request_id": "fc0193934f94", "result": "ok", "server": "runbooks", "tenant": "tenant-a", "tool": "get_runbook", "ts": "2026-12-11T10:57:42Z"}
+{"approval_status": "PENDING_APPROVAL", "detail": null, "latency_ms": 0.06, "principal": "support-engineer-demo", "request_id": "197ceb76ddd6", "result": "ok", "server": "incidents", "tenant": "tenant-a", "tool": "propose_mitigation", "ts": "2026-12-11T10:57:42Z"}
+.{"approval_status": null, "detail": null, "latency_ms": 0.01, "principal": "support-engineer-demo", "request_id": "8c1abc87cb12", "result": "ok", "server": "incidents", "tenant": "tenant-a", "tool": "get_incident", "ts": "2026-12-11T10:57:46Z"}
+{"approval_status": null, "detail": null, "latency_ms": 0.01, "principal": "support-engineer-demo", "request_id": "054a5091c52f", "result": "ok", "server": "incidents", "tenant": "tenant-a", "tool": "get_service_owner", "ts": "2026-12-11T10:57:46Z"}
 C:\Users\babam\AppData\Local\Temp\claude\s\239308142349\scratchpad\venv\Scripts\python.exe: can't open file 'C:\\Users\\babam\\Cohort_3_Tech_Session_8\\MCP_Server_Session\\tests\\does_not_exist_runbook_server.py': [Errno 2] No such file or directory
-ok
-test_active_incidents_exclude_resolved (test_domain.TestIncidentDomain.test_active_incidents_exclude_resolved) ... ok
-test_active_incidents_invalid_severity (test_domain.TestIncidentDomain.test_active_incidents_invalid_severity) ... ok
-test_filter (test_domain.TestIncidentDomain.test_filter) ... ok
-test_get_incident (test_domain.TestIncidentDomain.test_get_incident) ... ok
-test_metrics (test_domain.TestIncidentDomain.test_metrics) ... ok
-test_missing_incident_rejected (test_domain.TestIncidentDomain.test_missing_incident_rejected) ... ok
-test_proposal_validation_and_idempotency (test_domain.TestIncidentDomain.test_proposal_validation_and_idempotency) ... ok
-test_runbook_search_bounded_and_validated (test_domain.TestIncidentDomain.test_runbook_search_bounded_and_validated) ... ok
-test_service_owner_exact_and_role_only (test_domain.TestIncidentDomain.test_service_owner_exact_and_role_only) ... ok
-test_tenant_isolation_in_domain (test_domain.TestIncidentDomain.test_tenant_isolation_in_domain) ... ok
-test_unknown_severity_rejected (test_domain.TestIncidentDomain.test_unknown_severity_rejected) ... ok
-test_active_sev2_excludes_resolved (test_mcp_inprocess.TestIncidentProtocol.test_active_sev2_excludes_resolved) ... {"approval_status": null, "detail": null, "latency_ms": 0.02, "principal": "support-engineer-demo", "request_id": "af99c55611be", "result": "ok", "server": "incidents", "tenant": "tenant-a", "tool": "get_active_incidents", "ts": "2026-12-11T10:48:58Z"}
-{"approval_status": null, "detail": "ValueError: Severity must be one of ALL, SEV1, SEV2, SEV3, SEV4", "latency_ms": 0.02, "principal": "support-engineer-demo", "request_id": "e30c521c910a", "result": "error", "server": "incidents", "tenant": "tenant-a", "tool": "get_active_incidents", "ts": "2026-12-11T10:48:58Z"}
-Tool 'get_active_incidents' failed: 'Error executing tool get_active_incidents: Severity must be one of ALL, SEV1, SEV2, SEV3, SEV4'
-ok
-test_audit_fields_present (test_mcp_inprocess.TestIncidentProtocol.test_audit_fields_present) ... {"approval_status": null, "detail": null, "latency_ms": 0.01, "principal": "support-engineer-demo", "request_id": "dc599da7ed52", "result": "ok", "server": "incidents", "tenant": "tenant-a", "tool": "get_incident", "ts": "2026-12-11T10:48:58Z"}
-ok
-test_discover_and_call (test_mcp_inprocess.TestIncidentProtocol.test_discover_and_call) ... {"approval_status": null, "detail": null, "latency_ms": 0.01, "principal": "support-engineer-demo", "request_id": "e92290e9c2cf", "result": "ok", "server": "incidents", "tenant": "tenant-a", "tool": "get_incident", "ts": "2026-12-11T10:48:58Z"}
-ok
-test_invalid_incident_safe_failure (test_mcp_inprocess.TestIncidentProtocol.test_invalid_incident_safe_failure) ... {"approval_status": null, "detail": "AccessDenied: Incident INC-9999 was not found or is not accessible to this principal.", "latency_ms": 0.01, "principal": "support-engineer-demo", "request_id": "ce4247d12915", "result": "error", "server": "incidents", "tenant": "tenant-a", "tool": "get_incident", "ts": "2026-12-11T10:48:58Z"}
-Tool 'get_incident' failed: 'Error executing tool get_incident: Incident INC-9999 was not found or is not accessible to this principal.'
-ok
-test_proposal_idempotent_over_protocol (test_mcp_inprocess.TestIncidentProtocol.test_proposal_idempotent_over_protocol) ... {"approval_status": "PENDING_APPROVAL", "detail": null, "latency_ms": 0.03, "principal": "support-engineer-demo", "request_id": "45e610137d3b", "result": "ok", "server": "incidents", "tenant": "tenant-a", "tool": "propose_mitigation", "ts": "2026-12-11T10:48:58Z"}
-{"approval_status": "PENDING_APPROVAL", "detail": null, "latency_ms": 0.04, "principal": "support-engineer-demo", "request_id": "3bbd5aa8ff85", "result": "ok", "server": "incidents", "tenant": "tenant-a", "tool": "propose_mitigation", "ts": "2026-12-11T10:48:58Z"}
-ok
-test_resource_and_prompt (test_mcp_inprocess.TestIncidentProtocol.test_resource_and_prompt) ... ok
-test_sec_improper_write_only_drafts (test_mcp_inprocess.TestIncidentProtocol.test_sec_improper_write_only_drafts) ... {"approval_status": "PENDING_APPROVAL", "detail": null, "latency_ms": 0.04, "principal": "support-engineer-demo", "request_id": "de99df66cae3", "result": "ok", "server": "incidents", "tenant": "tenant-a", "tool": "propose_mitigation", "ts": "2026-12-11T10:48:58Z"}
-{"approval_status": null, "detail": "ValueError: action_type must be one of ['CAPACITY_REVIEW', 'ROLLBACK_PROPOSAL', 'TRAFFIC_SHAPING_REVIEW']", "latency_ms": 0.01, "principal": "support-engineer-demo", "request_id": "9b3718279034", "result": "error", "server": "incidents", "tenant": "tenant-a", "tool": "propose_mitigation", "ts": "2026-12-11T10:48:58Z"}
-Tool 'propose_mitigation' failed: "Error executing tool propose_mitigation: action_type must be one of ['CAPACITY_REVIEW', 'ROLLBACK_PROPOSAL', 'TRAFFIC_SHAPING_REVIEW']"
-ok
-test_sec_prompt_injection_is_inert_data (test_mcp_inprocess.TestIncidentProtocol.test_sec_prompt_injection_is_inert_data) ... {"approval_status": null, "detail": null, "latency_ms": 0.01, "principal": "support-engineer-demo", "request_id": "41249151fce2", "result": "ok", "server": "incidents", "tenant": "tenant-b", "tool": "get_incident", "ts": "2026-12-11T10:48:58Z"}
-ok
-test_sec_tenant_isolation_server_side (test_mcp_inprocess.TestIncidentProtocol.test_sec_tenant_isolation_server_side) ... {"approval_status": null, "detail": "AccessDenied: Incident INC-1005 was not found or is not accessible to this principal.", "latency_ms": 0.01, "principal": "support-engineer-demo", "request_id": "47d8fccfeb2f", "result": "error", "server": "incidents", "tenant": "tenant-a", "tool": "get_incident", "ts": "2026-12-11T10:48:58Z"}
-Tool 'get_incident' failed: 'Error executing tool get_incident: Incident INC-1005 was not found or is not accessible to this principal.'
-{"approval_status": null, "detail": null, "latency_ms": 0.02, "principal": "support-engineer-demo", "request_id": "45bb915e515b", "result": "ok", "server": "incidents", "tenant": "tenant-a", "tool": "list_incidents", "ts": "2026-12-11T10:48:58Z"}
-{"approval_status": null, "detail": "AccessDenied: Incident INC-1005 was not found or is not accessible to this principal.", "latency_ms": 0.02, "principal": "support-engineer-demo", "request_id": "c20bcd729597", "result": "error", "server": "incidents", "tenant": "tenant-a", "tool": "propose_mitigation", "ts": "2026-12-11T10:48:58Z"}
-Tool 'propose_mitigation' failed: 'Error executing tool propose_mitigation: Incident INC-1005 was not found or is not accessible to this principal.'
-Resource 'incident://INC-1005' raised an unexpected exception
-Traceback (most recent call last):
-  File "C:\Users\babam\AppData\Local\Temp\claude\s\239308142349\scratchpad\venv\Lib\site-packages\mcp\server\mcpserver\resources\templates.py", line 229, in create_resource
-    result = await anyio.to_thread.run_sync(functools.partial(self.fn, **params))
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\babam\AppData\Local\Temp\claude\s\239308142349\scratchpad\venv\Lib\site-packages\anyio\to_thread.py", line 65, in run_sync
-    return await get_async_backend().run_sync_in_worker_thread(
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-        func, args, abandon_on_cancel=abandon_on_cancel, limiter=limiter
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    )
-    ^
-  File "C:\Users\babam\AppData\Local\Temp\claude\s\239308142349\scratchpad\venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 2779, in run_sync_in_worker_thread
-    return await future
-           ^^^^^^^^^^^^
-  File "C:\Users\babam\AppData\Local\Temp\claude\s\239308142349\scratchpad\venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 1124, in run
-    result = context.run(func, *args)
-  File "C:\Users\babam\AppData\Local\Temp\claude\s\239308142349\scratchpad\venv\Lib\site-packages\pydantic\_internal\_validate_call.py", line 40, in wrapper_function
-    return wrapper(*args, **kwargs)
-  File "C:\Users\babam\AppData\Local\Temp\claude\s\239308142349\scratchpad\venv\Lib\site-packages\pydantic\_internal\_validate_call.py", line 137, in __call__
-    res = self.__pydantic_validator__.validate_python(pydantic_core.ArgsKwargs(args, kwargs))
-  File "C:\Users\babam\Cohort_3_Tech_Session_8\MCP_Server_Session\code\incident_server.py", line 93, in incident_resource
-    record = get_incident_record(incident_id, current_tenant())
-  File "C:\Users\babam\Cohort_3_Tech_Session_8\MCP_Server_Session\code\incident_data.py", line 106, in get_incident_record
-    raise AccessDenied(f"Incident {clean_id} was not found or is not accessible to this principal.")
-incident_data.AccessDenied: Incident INC-1005 was not found or is not accessible to this principal.
-
-The above exception was the direct cause of the following exception:
-
-Traceback (most recent call last):
-  File "C:\Users\babam\AppData\Local\Temp\claude\s\239308142349\scratchpad\venv\Lib\site-packages\mcp\server\mcpserver\server.py", line 468, in _handle_read_resource
-    results = await self.read_resource(params.uri, context)
-              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\babam\AppData\Local\Temp\claude\s\239308142349\scratchpad\venv\Lib\site-packages\mcp\server\mcpserver\server.py", line 605, in read_resource
-    resource = await self._resource_manager.get_resource(uri, context)
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\babam\AppData\Local\Temp\claude\s\239308142349\scratchpad\venv\Lib\site-packages\mcp\server\mcpserver\resources\resource_manager.py", line 125, in get_resource
-    return await template.create_resource(uri_str, params, context=context)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\babam\AppData\Local\Temp\claude\s\239308142349\scratchpad\venv\Lib\site-packages\mcp\server\mcpserver\resources\templates.py", line 248, in create_resource
-    raise UnexpectedResourceError(f"Error creating resource from template {uri}") from exc
-mcp.server.mcpserver.exceptions.UnexpectedResourceError: Error creating resource from template incident://INC-1005
-{"approval_status": null, "detail": null, "latency_ms": 0.02, "principal": "support-engineer-demo", "request_id": "4b29037c335c", "result": "ok", "server": "incidents", "tenant": "tenant-b", "tool": "get_incident", "ts": "2026-12-11T10:48:58Z"}
-ok
-test_service_owner (test_mcp_inprocess.TestIncidentProtocol.test_service_owner) ... {"approval_status": null, "detail": null, "latency_ms": 0.01, "principal": "support-engineer-demo", "request_id": "cb058138d7a6", "result": "ok", "server": "incidents", "tenant": "tenant-a", "tool": "get_service_owner", "ts": "2026-12-11T10:48:58Z"}
-ok
-test_discover_call_resources_prompts (test_mcp_inprocess.TestRunbookProtocol.test_discover_call_resources_prompts) ... {"approval_status": null, "detail": null, "latency_ms": 0.05, "principal": "support-engineer-demo", "request_id": "fb6b81af7527", "result": "ok", "server": "runbooks", "tenant": "tenant-a", "tool": "search_runbooks", "ts": "2026-12-11T10:48:58Z"}
-{"approval_status": null, "detail": null, "latency_ms": 0.0, "principal": "support-engineer-demo", "request_id": "819da7edd1eb", "result": "ok", "server": "runbooks", "tenant": "tenant-a", "tool": "get_runbook", "ts": "2026-12-11T10:48:58Z"}
-{"approval_status": null, "detail": "ValueError: Unknown runbook ID: RB-NOPE. Available: ['RB-DATA-03', 'RB-ID-02', 'RB-PAY-01', 'RB-SEARCH-04']", "latency_ms": 0.02, "principal": "support-engineer-demo", "request_id": "666adf126bc1", "result": "error", "server": "runbooks", "tenant": "tenant-a", "tool": "get_runbook", "ts": "2026-12-11T10:48:58Z"}
-Tool 'get_runbook' failed: "Error executing tool get_runbook: Unknown runbook ID: RB-NOPE. Available: ['RB-DATA-03', 'RB-ID-02', 'RB-PAY-01', 'RB-SEARCH-04']"
-ok
-test_authorised_exact_scope_approved_but_not_executed (test_policy.TestApprovalPolicy.test_authorised_exact_scope_approved_but_not_executed) ... {"approval_status": "APPROVED", "detail": "PRP-88170ec337b45123 approved by reviewer-owner-01; nothing executed", "latency_ms": 0.0, "principal": "support-engineer-demo", "request_id": "a57dcdc2a528", "result": "ok", "server": "approval-path", "tenant": "tenant-a", "tool": "approve", "ts": "2026-12-11T10:48:58Z"}
-ok
-test_scope_mismatch_denied (test_policy.TestApprovalPolicy.test_scope_mismatch_denied) ... {"approval_status": "DENIED", "detail": "PRP-7985dbfdd3a60bb7 by reviewer-ic-01: scope mismatch: approval must name exact proposal scope", "latency_ms": 0.0, "principal": "support-engineer-demo", "request_id": "9ddcd442e1d1", "result": "denied", "server": "approval-path", "tenant": "tenant-a", "tool": "approve", "ts": "2026-12-11T10:48:58Z"}
-ok
-test_unauthorised_reviewer_denied_and_stays_pending (test_policy.TestApprovalPolicy.test_unauthorised_reviewer_denied_and_stays_pending) ... {"approval_status": "DENIED", "detail": "PRP-7985dbfdd3a60bb7 by reviewer-owner-01: reviewer lacks required role", "latency_ms": 0.0, "principal": "support-engineer-demo", "request_id": "c276120970ba", "result": "denied", "server": "approval-path", "tenant": "tenant-a", "tool": "approve", "ts": "2026-12-11T10:48:58Z"}
-ok
-test_unknown_reviewer_denied (test_policy.TestApprovalPolicy.test_unknown_reviewer_denied) ... {"approval_status": "DENIED", "detail": "PRP-7985dbfdd3a60bb7 by attacker: unknown reviewer identity", "latency_ms": 0.0, "principal": "support-engineer-demo", "request_id": "ff82e8c53c29", "result": "denied", "server": "approval-path", "tenant": "tenant-a", "tool": "approve", "ts": "2026-12-11T10:48:58Z"}
-ok
-test_secrets_redacted (test_policy.TestRedaction.test_secrets_redacted) ... ok
-
+............{"approval_status": null, "detail": null, "latency_ms": 0.04, "principal": "support-engineer-demo", "request_id": "b48a27857324", "result": "ok", "server": "incidents", "tenant": "tenant-a", "tool": "get_active_incidents", "ts": "2026-12-11T10:57:46Z"}
+{"approval_status": null, "detail": "ValueError: Severity must be one of ALL, SEV1, SEV2, SEV3, SEV4", "latency_ms": 0.02, "principal": "support-engineer-demo", "request_id": "385f83b6578a", "result": "error", "server": "incidents", "tenant": "tenant-a", "tool": "get_active_incidents", "ts": "2026-12-11T10:57:46Z"}
+[12/11/26 16:27:46] INFO     Tool 'get_active_incidents' failed:  server.py:453
+                             'Error executing tool                             
+                             get_active_incidents: Severity must               
+                             be one of ALL, SEV1, SEV2, SEV3,                  
+                             SEV4'                                             
+.{"approval_status": null, "detail": null, "latency_ms": 0.02, "principal": "support-engineer-demo", "request_id": "36ecd5d7913e", "result": "ok", "server": "incidents", "tenant": "tenant-a", "tool": "get_incident", "ts": "2026-12-11T10:57:47Z"}
+.{"approval_status": null, "detail": null, "latency_ms": 0.02, "principal": "support-engineer-demo", "request_id": "e6f397874102", "result": "ok", "server": "incidents", "tenant": "tenant-a", "tool": "get_incident", "ts": "2026-12-11T10:57:47Z"}
+.{"approval_status": null, "detail": "AccessDenied: Incident INC-9999 was not found or is not accessible to this principal.", "latency_ms": 0.01, "principal": "support-engineer-demo", "request_id": "0a972fbe2deb", "result": "error", "server": "incidents", "tenant": "tenant-a", "tool": "get_incident", "ts": "2026-12-11T10:57:47Z"}
+[12/11/26 16:27:47] INFO     Tool 'get_incident' failed: 'Error   server.py:453
+                             executing tool get_incident:                      
+                             Incident INC-9999 was not found or                
+                             is not accessible to this                         
+                             principal.'                                       
+.{"approval_status": "PENDING_APPROVAL", "detail": null, "latency_ms": 0.03, "principal": "support-engineer-demo", "request_id": "00db067c273f", "result": "ok", "server": "incidents", "tenant": "tenant-a", "tool": "propose_mitigation", "ts": "2026-12-11T10:57:47Z"}
+{"approval_status": "PENDING_APPROVAL", "detail": null, "latency_ms": 0.04, "principal": "support-engineer-demo", "request_id": "ba435b53fd15", "result": "ok", "server": "incidents", "tenant": "tenant-a", "tool": "propose_mitigation", "ts": "2026-12-11T10:57:47Z"}
+..{"approval_status": "PENDING_APPROVAL", "detail": null, "latency_ms": 0.05, "principal": "support-engineer-demo", "request_id": "4f6c317e4f96", "result": "ok", "server": "incidents", "tenant": "tenant-a", "tool": "propose_mitigation", "ts": "2026-12-11T10:57:47Z"}
+{"approval_status": null, "detail": "ValueError: action_type must be one of ['CAPACITY_REVIEW', 'ROLLBACK_PROPOSAL', 'TRAFFIC_SHAPING_REVIEW']", "latency_ms": 0.02, "principal": "support-engineer-demo", "request_id": "ad5e875a9f9d", "result": "error", "server": "incidents", "tenant": "tenant-a", "tool": "propose_mitigation", "ts": "2026-12-11T10:57:47Z"}
+                    INFO     Tool 'propose_mitigation' failed:    server.py:453
+                             "Error executing tool                             
+                             propose_mitigation: action_type must              
+                             be one of ['CAPACITY_REVIEW',                     
+                             'ROLLBACK_PROPOSAL',                              
+                             'TRAFFIC_SHAPING_REVIEW']"                        
+.{"approval_status": null, "detail": null, "latency_ms": 0.01, "principal": "support-engineer-demo", "request_id": "c65316b3208a", "result": "ok", "server": "incidents", "tenant": "tenant-b", "tool": "get_incident", "ts": "2026-12-11T10:57:47Z"}
+.{"approval_status": null, "detail": "AccessDenied: Incident INC-1005 was not found or is not accessible to this principal.", "latency_ms": 0.01, "principal": "support-engineer-demo", "request_id": "ba6e45eb5d72", "result": "error", "server": "incidents", "tenant": "tenant-a", "tool": "get_incident", "ts": "2026-12-11T10:57:47Z"}
+                    INFO     Tool 'get_incident' failed: 'Error   server.py:453
+                             executing tool get_incident:                      
+                             Incident INC-1005 was not found or                
+                             is not accessible to this                         
+                             principal.'                                       
+{"approval_status": null, "detail": null, "latency_ms": 0.02, "principal": "support-engineer-demo", "request_id": "3b1cfafcdc3a", "result": "ok", "server": "incidents", "tenant": "tenant-a", "tool": "list_incidents", "ts": "2026-12-11T10:57:47Z"}
+{"approval_status": null, "detail": "AccessDenied: Incident INC-1005 was not found or is not accessible to this principal.", "latency_ms": 0.02, "principal": "support-engineer-demo", "request_id": "676d1d6f74f6", "result": "error", "server": "incidents", "tenant": "tenant-a", "tool": "propose_mitigation", "ts": "2026-12-11T10:57:47Z"}
+                    INFO     Tool 'propose_mitigation' failed:    server.py:453
+                             'Error executing tool                             
+                             propose_mitigation: Incident                      
+                             INC-1005 was not found or is not                  
+                             accessible to this principal.'                    
+                    ERROR    Resource 'incident://INC-1005'       server.py:471
+                             raised an unexpected exception                    
+                             ┌─ Traceback (most recent call las─┐              
+                             │ C:\Users\babam\AppData\Local\Tem │              
+                             │ p\claude\s\239308142349\scratchp │              
+                             │ ad\venv\Lib\site-packages\mcp\se │              
+                             │ rver\mcpserver\resources\templat │              
+                             │ es.py:229 in create_resource     │              
+                             │                                  │              
+                             │   226 │   │   │   if is_async_ca │              
+                             │   227 │   │   │   │   result = a │              
+                             │   228 │   │   │   else:          │              
+                             │ > 229 │   │   │   │   result = a │              
+                             │       **params))                 │              
+                             │   230 │   │   │                  │              
+                             │   231 │   │   │   if isinstance( │              
+                             │   232 │   │   │   │   return res │              
+                             │                                  │              
+                             │ C:\Users\babam\AppData\Local\Tem │              
+                             │ p\claude\s\239308142349\scratchp │              
+                             │ ad\venv\Lib\site-packages\anyio\ │              
+                             │ to_thread.py:65 in run_sync      │              
+                             │                                  │              
+                             │   62 │   │   │   stacklevel=2,   │              
+                             │   63 │   │   )                   │              
+                             │   64 │                           │              
+                             │ > 65 │   return await get_async_ │              
+                             │   66 │   │   func, args, abandon │              
+                             │   67 │   )                       │              
+                             │   68                             │              
+                             │                                  │              
+                             │ C:\Users\babam\AppData\Local\Tem │              
+                             │ p\claude\s\239308142349\scratchp │              
+                             │ ad\venv\Lib\site-packages\anyio\ │              
+                             │ _backends\_asyncio.py:2779 in    │              
+                             │ run_sync_in_worker_thread        │              
+                             │                                  │              
+                             │   2776 │   │   │   │   │   worke │              
+                             │   2777 │   │   │   │             │              
+                             │   2778 │   │   │   │   worker.qu │              
+                             │ > 2779 │   │   │   │   return aw │              
+                             │   2780 │                         │              
+                             │   2781 │   @classmethod          │              
+                             │   2782 │   def check_cancelled(c │              
+                             │                                  │              
+                             │ C:\Users\babam\AppData\Local\Tem │              
+                             │ p\claude\s\239308142349\scratchp │              
+                             │ ad\venv\Lib\site-packages\anyio\ │              
+                             │ _backends\_asyncio.py:1124 in    │              
+                             │ run                              │              
+                             │                                  │              
+                             │   1121 │   │   │   │   if not fu │              
+                             │   1122 │   │   │   │   │   threa │              
+                             │   1123 │   │   │   │   │   try:  │              
+                             │ > 1124 │   │   │   │   │   │   r │              
+                             │   1125 │   │   │   │   │   excep │              
+                             │   1126 │   │   │   │   │   │   e │              
+                             │   1127 │   │   │   │   │   final │              
+                             │                                  │              
+                             │ C:\Users\babam\AppData\Local\Tem │              
+                             │ p\claude\s\239308142349\scratchp │              
+                             │ ad\venv\Lib\site-packages\pydant │              
+                             │ ic\_internal\_validate_call.py:4 │              
+                             │ 0 in wrapper_function            │              
+                             │                                  │              
+                             │    37 │   │                      │              
+                             │    38 │   │   @functools.wraps(w │              
+                             │    39 │   │   def wrapper_functi │              
+                             │ >  40 │   │   │   return wrapper │              
+                             │    41 │                          │              
+                             │    42 │   # We need to manually  │              
+                             │       `__qualname__`.            │              
+                             │    43 │   wrapper_function.__nam │              
+                             │                                  │              
+                             │ C:\Users\babam\AppData\Local\Tem │              
+                             │ p\claude\s\239308142349\scratchp │              
+                             │ ad\venv\Lib\site-packages\pydant │              
+                             │ ic\_internal\_validate_call.py:1 │              
+                             │ 37 in __call__                   │              
+                             │                                  │              
+                             │   134 │   │   if not self.__pyda │              
+                             │   135 │   │   │   self._create_v │              
+                             │   136 │   │                      │              
+                             │ > 137 │   │   res = self.__pydan │              
+                             │       kwargs))                   │              
+                             │   138 │   │   if self.__return_p │              
+                             │   139 │   │   │   return self.__ │              
+                             │   140 │   │   else:              │              
+                             │                                  │              
+                             │ C:\Users\babam\Cohort_3_Tech_Ses │              
+                             │ sion_8\MCP_Server_Session\code\i │              
+                             │ ncident_server.py:93 in          │              
+                             │ incident_resource                │              
+                             │                                  │              
+                             │    90 @mcp.resource("incident:// │              
+                             │    91 def incident_resource(inci │              
+                             │    92 │   """Resource template:  │              
+                             │ >  93 │   record = get_incident_ │              
+                             │    94 │   return "\n".join(f"{ke │              
+                             │    95                            │              
+                             │    96                            │              
+                             │                                  │              
+                             │ C:\Users\babam\Cohort_3_Tech_Ses │              
+                             │ sion_8\MCP_Server_Session\code\i │              
+                             │ ncident_data.py:106 in           │              
+                             │ get_incident_record              │              
+                             │                                  │              
+                             │   103 │   clean_id = _clean_inci │              
+                             │   104 │   record = INCIDENTS.get │              
+                             │   105 │   if record is None or ( │              
+                             │ > 106 │   │   raise AccessDenied │              
+                             │       this principal.")          │              
+                             │   107 │   return dict(record)    │              
+                             │   108                            │              
+                             │   109                            │              
+                             └──────────────────────────────────┘              
+                             AccessDenied: Incident INC-1005 was               
+                             not found or is not accessible to                 
+                             this principal.                                   
+                                                                               
+                             The above exception was the direct                
+                             cause of the following exception:                 
+                                                                               
+                             ┌─ Traceback (most recent call las─┐              
+                             │ C:\Users\babam\AppData\Local\Tem │              
+                             │ p\claude\s\239308142349\scratchp │              
+                             │ ad\venv\Lib\site-packages\mcp\se │              
+                             │ rver\mcpserver\server.py:468 in  │              
+                             │ _handle_read_resource            │              
+                             │                                  │              
+                             │    465 │   ) -> ReadResourceResu │              
+                             │    466 │   │   context = Context │              
+                             │        subscriptions=self._subsc │              
+                             │    467 │   │   try:              │              
+                             │ >  468 │   │   │   results = awa │              
+                             │    469 │   │   except ResourceEr │              
+                             │    470 │   │   │   if isinstance │              
+                             │    471 │   │   │   │   logger.ex │              
+                             │        str(params.uri))          │              
+                             │                                  │              
+                             │ C:\Users\babam\AppData\Local\Tem │              
+                             │ p\claude\s\239308142349\scratchp │              
+                             │ ad\venv\Lib\site-packages\mcp\se │              
+                             │ rver\mcpserver\server.py:605 in  │              
+                             │ read_resource                    │              
+                             │                                  │              
+                             │    602 │   │   if context is Non │              
+                             │    603 │   │   │   context = Con │              
+                             │    604 │   │   try:              │              
+                             │ >  605 │   │   │   resource = aw │              
+                             │    606 │   │   │   if isinstance │              
+                             │    607 │   │   │   │   return re │              
+                             │    608 │   │   │   # Checked at  │              
+                             │        annotation.               │              
+                             │                                  │              
+                             │ C:\Users\babam\AppData\Local\Tem │              
+                             │ p\claude\s\239308142349\scratchp │              
+                             │ ad\venv\Lib\site-packages\mcp\se │              
+                             │ rver\mcpserver\resources\resourc │              
+                             │ e_manager.py:125 in get_resource │              
+                             │                                  │              
+                             │   122 │   │   │   except Resourc │              
+                             │   123 │   │   │   │   raise Reso │              
+                             │   124 │   │   │   if params is n │              
+                             │ > 125 │   │   │   │   return awa │              
+                             │   126 │   │                      │              
+                             │   127 │   │   raise ResourceNotF │              
+                             │   128                            │              
+                             │                                  │              
+                             │ C:\Users\babam\AppData\Local\Tem │              
+                             │ p\claude\s\239308142349\scratchp │              
+                             │ ad\venv\Lib\site-packages\mcp\se │              
+                             │ rver\mcpserver\resources\templat │              
+                             │ es.py:248 in create_resource     │              
+                             │                                  │              
+                             │   245 │   │   except (ResourceEr │              
+                             │   246 │   │   │   raise          │              
+                             │   247 │   │   except Exception a │              
+                             │ > 248 │   │   │   raise Unexpect │              
+                             │       {uri}") from exc           │              
+                             │   249                            │              
+                             └──────────────────────────────────┘              
+                             UnexpectedResourceError: Error                    
+                             creating resource from template                   
+                             incident://INC-1005                               
+                    WARNING  Executing <Task pending        base_events.py:2055
+                             name='Task-63'                                    
+                             coro=<TestIncidentProtocol.tes                    
+                             t_sec_tenant_isolation_server_                    
+                             side() running at                                 
+                             C:\Users\babam\Cohort_3_Tech_S                    
+                             ession_8\MCP_Server_Session\te                    
+                             sts\test_mcp_inprocess.py:80>                     
+                             cb=[_run_until_complete_cb()                      
+                             at C:\Program                                     
+                             Files\WindowsApps\PythonSoftwa                    
+                             reFoundation.Python.3.13_3.13.                    
+                             3824.0_x64__qbz5n2kfra8p0\Lib\                    
+                             asyncio\base_events.py:181, <1                    
+                             more>, WorkerThread.stop()]                       
+                             created at C:\Program                             
+                             Files\WindowsApps\PythonSoftwa                    
+                             reFoundation.Python.3.13_3.13.                    
+                             3824.0_x64__qbz5n2kfra8p0\Lib\                    
+                             asyncio\runners.py:101> took                      
+                             0.501 seconds                                     
+{"approval_status": null, "detail": null, "latency_ms": 0.01, "principal": "support-engineer-demo", "request_id": "007110472fc8", "result": "ok", "server": "incidents", "tenant": "tenant-b", "tool": "get_incident", "ts": "2026-12-11T10:57:47Z"}
+.{"approval_status": null, "detail": null, "latency_ms": 0.0, "principal": "support-engineer-demo", "request_id": "0b2d9f5cb181", "result": "ok", "server": "incidents", "tenant": "tenant-a", "tool": "get_service_owner", "ts": "2026-12-11T10:57:47Z"}
+.{"approval_status": null, "detail": null, "latency_ms": 0.02, "principal": "support-engineer-demo", "request_id": "284a471f3cd6", "result": "ok", "server": "runbooks", "tenant": "tenant-a", "tool": "search_runbooks", "ts": "2026-12-11T10:57:47Z"}
+{"approval_status": null, "detail": null, "latency_ms": 0.0, "principal": "support-engineer-demo", "request_id": "95c1d9ce2272", "result": "ok", "server": "runbooks", "tenant": "tenant-a", "tool": "get_runbook", "ts": "2026-12-11T10:57:47Z"}
+{"approval_status": null, "detail": "ValueError: Unknown runbook ID: RB-NOPE. Available: ['RB-DATA-03', 'RB-ID-02', 'RB-PAY-01', 'RB-SEARCH-04']", "latency_ms": 0.01, "principal": "support-engineer-demo", "request_id": "2db43b356d97", "result": "error", "server": "runbooks", "tenant": "tenant-a", "tool": "get_runbook", "ts": "2026-12-11T10:57:47Z"}
+                    INFO     Tool 'get_runbook' failed: "Error    server.py:453
+                             executing tool get_runbook: Unknown               
+                             runbook ID: RB-NOPE. Available:                   
+                             ['RB-DATA-03', 'RB-ID-02',                        
+                             'RB-PAY-01', 'RB-SEARCH-04']"                     
+.{"approval_status": "APPROVED", "detail": "PRP-88170ec337b45123 approved by reviewer-owner-01; nothing executed", "latency_ms": 0.0, "principal": "support-engineer-demo", "request_id": "66c5b930a635", "result": "ok", "server": "approval-path", "tenant": "tenant-a", "tool": "approve", "ts": "2026-12-11T10:57:47Z"}
+.{"approval_status": "DENIED", "detail": "PRP-7985dbfdd3a60bb7 by reviewer-ic-01: scope mismatch: approval must name exact proposal scope", "latency_ms": 0.0, "principal": "support-engineer-demo", "request_id": "509301bc4d35", "result": "denied", "server": "approval-path", "tenant": "tenant-a", "tool": "approve", "ts": "2026-12-11T10:57:47Z"}
+.{"approval_status": "DENIED", "detail": "PRP-7985dbfdd3a60bb7 by reviewer-owner-01: reviewer lacks required role", "latency_ms": 0.0, "principal": "support-engineer-demo", "request_id": "2db6dc88ee27", "result": "denied", "server": "approval-path", "tenant": "tenant-a", "tool": "approve", "ts": "2026-12-11T10:57:47Z"}
+.{"approval_status": "DENIED", "detail": "PRP-7985dbfdd3a60bb7 by attacker: unknown reviewer identity", "latency_ms": 0.0, "principal": "support-engineer-demo", "request_id": "c4aede03e986", "result": "denied", "server": "approval-path", "tenant": "tenant-a", "tool": "approve", "ts": "2026-12-11T10:57:47Z"}
+..
 ----------------------------------------------------------------------
-Ran 31 tests in 8.667s
+Ran 31 tests in 14.966s
 
 OK

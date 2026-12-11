@@ -671,7 +671,34 @@ A server is **not** enterprise ready merely because the Inspector can invoke it.
 **A4.** No. Server side and backend authorisation enforce the requesting principal's access regardless of model intent.
 
 ---
+**Summary**
+MCP is a standard way for AI agents to discover and use tools and data, instead of building custom glue code for every system.
 
+The problem: Each agent needs its own adapter for the CRM, ticketing, Git and database systems. That means duplicated auth, retries and docs.
+
+The fix: MCP standardises the interface between the AI app and external capabilities. A server advertises what it offers and any MCP-compatible host can use it.
+
+**Who does what:**
+
+Host: the agent app. It handles the UI, the model, and approvals.
+MCP Client: manages the connection to one server.
+MCP Server: wraps a backend (e.g. incidents, runbooks) as safe operations.
+Backend API: does the real work.
+Three things a server offers:
+
+Tools: actions the model picks, e.g. get_incident(id).
+Resources: read-only context by URI, e.g. incident://severity-policy.
+Prompts: reusable templates, e.g. triage_brief.
+Flow (INC-1001 demo): User asks → the host discovers tools (server/discover, tools/list) → the LLM picks get_incident → the client sends tools/call → the server calls the API → the result comes back → the LLM answers.
+
+Transport: JSON-RPC 2.0 over stdio (local) or Streamable HTTP (remote).
+
+**Key warnings:**
+
+MCP doesn't decide what to call, reason, or authorise. Backend auth and approvals stay your job.
+Tool results are untrusted input (prompt injection and tool poisoning risks).
+Schemas check shape, not permission. Enforce access on the server side.
+What's new in 2026-07-28: stateless per-request metadata, server/discover (replaces initialize), header routing, cacheable lists, MRTR and task extensions. Sampling and roots are deprecated.
 
 ## 12. Homework handoff
 
